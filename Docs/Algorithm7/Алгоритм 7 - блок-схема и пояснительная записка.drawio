@@ -1,0 +1,1369 @@
+<mxfile host="app.diagrams.net" agent="Claude" version="24.7.17" pages="4">
+  <diagram id="p1" name="1. Проверка задачи">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1-title" value="Алгоритм 7. Ограничение работы до 21:00 — проверка задачи при постановке" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=15;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1600" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-sub" value="Метод WorkDayLimiter.Validate(request, existingTasks), файл WorkDayLimiter.cs. Схема построена строго по коду. Номера блоков совпадают с пояснительной запиской (страница «4. Пояснительная записка»)." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="54" width="1600" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-params" value="&lt;b&gt;Параметры по умолчанию (WorkDaySettings)&lt;/b&gt;&lt;br&gt;DayStartHour = 8 (08:00), DayEndHour = 21 (21:00)&lt;br&gt;RoundStartDownToHour = true&lt;br&gt;Overflow = Reject (второй вариант — ClampToMax)&lt;br&gt;PlanWithTemporaryRisks = false&lt;br&gt;DurationDecimals = 2;  ε = Epsilon = 10⁻⁹" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;fillColor=#ffffff;strokeColor=#b3b3b3;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="92" width="440" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-notation" value="&lt;b&gt;Обозначения&lt;/b&gt;&lt;br&gt;request — запрос на задачу (TaskRequest); r — результат проверки (TaskValidationResult)&lt;br&gt;q — объём задачи, шт.; v — скорость, шт/ч; start, end — начало и конец, часы дня (19.5 = 19:30)&lt;br&gt;Floor — округление вниз; FloorSafe(x) = Floor(x + 10⁻⁶), при x ≤ 0 — 0&lt;br&gt;{…} — значение, которое подставляется в сообщение игроку" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;fillColor=#ffffff;strokeColor=#b3b3b3;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="500" y="92" width="600" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg_title" value="&lt;b&gt;Условные обозначения&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="30" width="300" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg0" value="" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="58" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg0t" value="Начало" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="53" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg1" value="" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=3;spacingRight=3;" vertex="1" parent="1">
+          <mxGeometry x="1183" y="88" width="34" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg1t" value="Условие (выходы «Да» / «Нет»)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="85" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg2" value="" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="122" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg2t" value="Действие" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="117" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg3" value="" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="154" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg3t" value="Ключевая формула" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="149" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg4" value="" style="shape=process;size=0.05;backgroundOutline=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="186" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg4t" value="Вызов подпрограммы (страница 3)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="181" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg5" value="" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1740" y="58" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg5t" value="Корректировка: урезание при Overflow = ClampToMax" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1790" y="53" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg6" value="" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="1740" y="90" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg6t" value="Конец с отказом: return Fail(статус, «сообщение»), r.IsAllowed = false" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1790" y="85" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg7" value="" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1740" y="122" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg7t" value="Задача разрешена" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1790" y="117" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg8" value="" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="1740" y="154" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg8t" value="Успешный конец" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1790" y="149" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg9" value="А" style="ellipse;aspect=fixed;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1748" y="183" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg9t" value="Соединитель: продолжение в правой колонке" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1790" y="181" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-start" value="&lt;b&gt;Начало&lt;/b&gt;&lt;br&gt;Validate(request, existingTasks)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="570" y="260" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n1" value="&lt;b&gt;1.&lt;/b&gt; request = null,&lt;br&gt;Worker = null&lt;br&gt;или Operation = null ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=26;spacingRight=26;" vertex="1" parent="1">
+          <mxGeometry x="570" y="344" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E1" value="&lt;b&gt;Fail(InvalidInput)&lt;/b&gt;&lt;br&gt;«Не выбраны работник или операция.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="910" y="375" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n2" value='&lt;b&gt;2.&lt;/b&gt; start = Floor(StartHour + ε)&lt;br&gt;&lt;font color="#666666"&gt;при RoundStartDownToHour = false:&lt;/font&gt;&lt;br&gt;&lt;font color="#666666"&gt;start = StartHour&lt;/font&gt;&lt;br&gt;r.StartHour = start' style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="550" y="498" width="300" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n3" value="&lt;b&gt;3.&lt;/b&gt; start &amp;lt; DayStartHour − ε&lt;br&gt;или&lt;br&gt;start ≥ DayEndHour − ε ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=30;spacingRight=30;" vertex="1" parent="1">
+          <mxGeometry x="550" y="606" width="300" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E2" value="&lt;b&gt;Fail(StartOutsideWorkDay)&lt;/b&gt;&lt;br&gt;«Начать задачу можно только с 08:00 до 21:00.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=30;spacingRight=30;" vertex="1" parent="1">
+          <mxGeometry x="910" y="635" width="300" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n4" value='&lt;b&gt;4.&lt;/b&gt; v = PlanSpeed(request)&lt;br&gt;r.Speed = v&lt;br&gt;&lt;font color="#666666"&gt;подпрограмма, страница 3&lt;/font&gt;' style="shape=process;size=0.05;backgroundOutline=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="560" y="770" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n5" value="&lt;b&gt;5.&lt;/b&gt; v ≤ ε ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="600" y="864" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E3" value="&lt;b&gt;Fail(ZeroSpeed)&lt;/b&gt;&lt;br&gt;«Скорость работы равна нулю – проверьте операцию и коэффициенты.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=30;spacingRight=30;" vertex="1" parent="1">
+          <mxGeometry x="910" y="868" width="300" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n6" value="&lt;b&gt;6.&lt;/b&gt; remaining = DayEndHour − start&lt;br&gt;r.RemainingHours = remaining&lt;br&gt;r.MaxQuantity = FloorSafe(remaining × v)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="540" y="978" width="320" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n7" value="&lt;b&gt;7.&lt;/b&gt; allowed = r.MaxQuantity&lt;br&gt;если GoalRemaining задан:&lt;br&gt;allowed = min(allowed, GoalRemaining)&lt;br&gt;если AvailableFromPreviousOperation задан:&lt;br&gt;allowed = min(allowed, AvailableFromPreviousOperation)&lt;br&gt;r.AllowedQuantity = max(0, allowed)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="520" y="1074" width="360" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n8" value="&lt;b&gt;8.&lt;/b&gt; r.MaxQuantity ≤ 0 ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="580" y="1212" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E4" value="&lt;b&gt;Fail(NoTimeLeft)&lt;/b&gt;&lt;br&gt;«До 21:00 не успеть: за {remaining} ч не будет сделано ни одной штуки.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=30;spacingRight=30;" vertex="1" parent="1">
+          <mxGeometry x="910" y="1221" width="300" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n9" value="&lt;b&gt;9.&lt;/b&gt; Mode = Hours ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=23;spacingRight=23;" vertex="1" parent="1">
+          <mxGeometry x="585" y="1336" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n10" value="&lt;b&gt;10.&lt;/b&gt; hours = request.Hours" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="580" y="1460" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n11" value="&lt;b&gt;11.&lt;/b&gt; hours ≤ ε ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="595" y="1534" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E5" value="&lt;b&gt;Fail(InvalidInput)&lt;/b&gt;&lt;br&gt;«Укажите, сколько часов выделить на задачу.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="910" y="1545" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n12" value="&lt;b&gt;12.&lt;/b&gt; hours &amp;gt;&lt;br&gt;remaining + ε ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="580" y="1648" width="240" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n13" value="&lt;b&gt;13.&lt;/b&gt; Overflow =&lt;br&gt;ClampToMax ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="580" y="1778" width="240" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E6" value="&lt;b&gt;Fail(ExceedsWorkDay)&lt;/b&gt;&lt;br&gt;«До 21:00 осталось {remaining} ч, а выделено {request.Hours} ч.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=30;spacingRight=30;" vertex="1" parent="1">
+          <mxGeometry x="910" y="1790" width="300" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n14" value="&lt;b&gt;14.&lt;/b&gt; hours = remaining&lt;br&gt;r.WasClamped = true" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="580" y="1908" width="240" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n15" value="&lt;b&gt;15.&lt;/b&gt; allocated = hours&lt;br&gt;q = FloorSafe(hours × v)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="570" y="1986" width="260" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n16" value="&lt;b&gt;16.&lt;/b&gt; q ≤ 0 ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=19;spacingRight=19;" vertex="1" parent="1">
+          <mxGeometry x="605" y="2064" width="190" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E7" value="&lt;b&gt;Fail(TooShort)&lt;/b&gt;&lt;br&gt;«За выделенное время не будет сделано ни одной штуки.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=30;spacingRight=30;" vertex="1" parent="1">
+          <mxGeometry x="910" y="2066" width="300" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-A1" value="А" style="ellipse;aspect=fixed;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="678" y="2180" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n17" value="&lt;b&gt;17.&lt;/b&gt; q = request.Quantity" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="270" y="1361" width="220" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n18" value="&lt;b&gt;18.&lt;/b&gt; q ≤ 0 ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=19;spacingRight=19;" vertex="1" parent="1">
+          <mxGeometry x="285" y="1435" width="190" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E8" value="&lt;b&gt;Fail(InvalidInput)&lt;/b&gt;&lt;br&gt;«Объём задачи должен быть больше нуля.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=36;spacingRight=36;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1430" width="200" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n19" value='&lt;b&gt;19.&lt;/b&gt; allocated = 0&lt;br&gt;&lt;font color="#666666"&gt;пересчитывается в блоке 30&lt;/font&gt;' style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="275" y="1545" width="210" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-A2" value="А" style="ellipse;aspect=fixed;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1558" y="260" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n20" value="&lt;b&gt;20.&lt;/b&gt; GoalRemaining задан&lt;br&gt;и q &amp;gt; GoalRemaining ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=29;spacingRight=29;" vertex="1" parent="1">
+          <mxGeometry x="1435" y="338" width="290" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n20a" value="&lt;b&gt;21.&lt;/b&gt; Overflow =&lt;br&gt;ClampToMax ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="1805" y="345" width="240" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E9" value="&lt;b&gt;Fail(ExceedsGoalRemaining)&lt;/b&gt;&lt;br&gt;«По цели осталось {GoalRemaining} шт., а в задаче {q} шт.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=30;spacingRight=30;" vertex="1" parent="1">
+          <mxGeometry x="2130" y="357" width="290" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n20b" value="&lt;b&gt;22.&lt;/b&gt; q = max(0, GoalRemaining)&lt;br&gt;r.WasClamped = true" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1790" y="467" width="270" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n23" value="&lt;b&gt;23.&lt;/b&gt; AvailableFromPreviousOperation&lt;br&gt;задан и q &amp;gt; него ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=33;spacingRight=33;" vertex="1" parent="1">
+          <mxGeometry x="1415" y="523" width="330" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n23a" value="&lt;b&gt;24.&lt;/b&gt; Overflow =&lt;br&gt;ClampToMax ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="1805" y="535" width="240" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E10" value="&lt;b&gt;Fail(ExceedsPreviousOperation)&lt;/b&gt;&lt;br&gt;«Предыдущая операция подготовила только {AvailableFromPreviousOperation} шт.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=36;spacingRight=36;" vertex="1" parent="1">
+          <mxGeometry x="2130" y="540" width="290" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n23b" value="&lt;b&gt;25.&lt;/b&gt; q = max(0,&lt;br&gt;AvailableFromPreviousOperation)&lt;br&gt;r.WasClamped = true" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1790" y="657" width="270" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n26" value="&lt;b&gt;26.&lt;/b&gt; Mode = Volume&lt;br&gt;и q &amp;gt; r.MaxQuantity ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=29;spacingRight=29;" vertex="1" parent="1">
+          <mxGeometry x="1435" y="720" width="290" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n26a" value="&lt;b&gt;27.&lt;/b&gt; Overflow =&lt;br&gt;ClampToMax ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="1805" y="727" width="240" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E11" value="&lt;b&gt;Fail(ExceedsWorkDay)&lt;/b&gt;&lt;br&gt;«До 21:00 можно сделать не больше {MaxQuantity} шт. (нужно {q / v} ч, осталось {remaining} ч).»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=36;spacingRight=36;" vertex="1" parent="1">
+          <mxGeometry x="2130" y="732" width="290" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n26b" value="&lt;b&gt;28.&lt;/b&gt; q = max(0, r.MaxQuantity)&lt;br&gt;r.WasClamped = true" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1790" y="849" width="270" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n29" value="&lt;b&gt;29.&lt;/b&gt; q ≤ 0 ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=19;spacingRight=19;" vertex="1" parent="1">
+          <mxGeometry x="1485" y="905" width="190" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E12" value="&lt;b&gt;Fail(NoTimeLeft)&lt;/b&gt;&lt;br&gt;«После ограничений объём задачи стал равен нулю.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=30;spacingRight=30;" vertex="1" parent="1">
+          <mxGeometry x="1780" y="907" width="290" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n30" value="&lt;b&gt;30.&lt;/b&gt; duration = (Mode = Hours) ? allocated : q / v&lt;br&gt;если Mode = Volume: allocated = duration&lt;br&gt;end = start + duration" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="1015" width="360" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n31" value="&lt;b&gt;31.&lt;/b&gt; end &amp;gt;&lt;br&gt;DayEndHour + ε ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="1111" width="240" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E13" value="&lt;b&gt;Fail(ExceedsWorkDay)&lt;/b&gt;&lt;br&gt;«Задача закончится в {end}, позже 21:00.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="1780" y="1130" width="290" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n32" value="&lt;b&gt;32.&lt;/b&gt; existingTasks ≠ null&lt;br&gt;и есть ещё не проверенная&lt;br&gt;задача t ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=31;spacingRight=31;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="1241" width="310" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n33" value="&lt;b&gt;33.&lt;/b&gt; t = следующая задача из existingTasks" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="1403" width="310" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n34" value="&lt;b&gt;34.&lt;/b&gt; t = null,&lt;br&gt;или t.WorkerId ≠ request.Worker.Id,&lt;br&gt;или t.Day ≠ request.Day,&lt;br&gt;или EditingTaskId ≠ null&lt;br&gt;и t.Id = EditingTaskId ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=40;spacingRight=40;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="1477" width="400" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n35" value="&lt;b&gt;35.&lt;/b&gt; start &amp;lt; t.EndHour − ε&lt;br&gt;и end &amp;gt; t.StartHour + ε ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=31;spacingRight=31;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="1681" width="310" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-E14" value="&lt;b&gt;Fail(Overlap)&lt;/b&gt;&lt;br&gt;r.ConflictTask = t&lt;br&gt;«У работника «{Worker.Name}» уже есть задача {t.StartHour}–{t.EndHour}.»" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=42;spacingRight=42;" vertex="1" parent="1">
+          <mxGeometry x="1780" y="1691" width="290" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n36" value="&lt;b&gt;36.&lt;/b&gt; r.IsAllowed = true&lt;br&gt;r.Quantity = q;  r.AllocatedHours = allocated&lt;br&gt;r.DurationHours = Round(duration, 2);  r.EndHour = end&lt;br&gt;r.Status = r.WasClamped ? Clamped : Ok&lt;br&gt;r.Message = r.WasClamped&lt;br&gt;? «Объём уменьшен до {q} шт., чтобы успеть до 21:00. Окончание в {end}.»&lt;br&gt;: «Задача {start}–{end}, {q} шт., {DurationHours} ч.»" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="1835" width="440" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-end" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть r" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="2001" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-edge1" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-start" target="p1-n1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge2" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n1" target="p1-E1">
+          <mxGeometry x="-0.5000" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge3" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n1" target="p1-n2">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge4" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n2" target="p1-n3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge5" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n3" target="p1-E2">
+          <mxGeometry x="-0.3333" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge6" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n3" target="p1-n4">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge7" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n4" target="p1-n5">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge8" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n5" target="p1-E3">
+          <mxGeometry x="-0.6364" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge9" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n5" target="p1-n6">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge10" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n6" target="p1-n7">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge11" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n7" target="p1-n8">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge12" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n8" target="p1-E4">
+          <mxGeometry x="-0.5556" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge13" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n8" target="p1-n9">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge14" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n9" target="p1-n10">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge15" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n9" target="p1-n17">
+          <mxGeometry x="-0.5789" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge16" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n10" target="p1-n11">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge17" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n11" target="p1-E5">
+          <mxGeometry x="-0.6190" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge18" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n11" target="p1-n12">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge19" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n12" target="p1-n13">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge20" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n12" target="p1-n15">
+          <mxGeometry x="-0.9029" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="525" y="1696" />
+              <mxPoint x="525" y="2008" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge21" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n13" target="p1-n14">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge22" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n13" target="p1-E6">
+          <mxGeometry x="-0.5556" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge23" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n14" target="p1-n15">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge24" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n15" target="p1-n16">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge25" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n16" target="p1-E7">
+          <mxGeometry x="-0.6522" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge26" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n16" target="p1-A1">
+          <mxGeometry x="-0.2000" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge27" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n17" target="p1-n18">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge28" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n18" target="p1-E8">
+          <mxGeometry x="-0.3846" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge29" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n18" target="p1-n19">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge30" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n19" target="p1-A1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="2202" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge31" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n20" target="p1-n20a">
+          <mxGeometry x="-0.5000" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge32" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n20a" target="p1-E9">
+          <mxGeometry x="-0.5294" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge33" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n20a" target="p1-n20b">
+          <mxGeometry x="0.0000" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge34" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n23" target="p1-n23a">
+          <mxGeometry x="-0.3333" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge35" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n23a" target="p1-E10">
+          <mxGeometry x="-0.5294" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge36" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n23a" target="p1-n23b">
+          <mxGeometry x="0.0000" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge37" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n26" target="p1-n26a">
+          <mxGeometry x="-0.5000" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge38" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n26a" target="p1-E11">
+          <mxGeometry x="-0.5294" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge39" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n26a" target="p1-n26b">
+          <mxGeometry x="0.0000" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge40" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-A2" target="p1-n20">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge41" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n20" target="p1-n23">
+          <mxGeometry x="-0.5733" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge42" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n20b" target="p1-n23">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1580" y="489" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge43" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n23" target="p1-n26">
+          <mxGeometry x="-0.5844" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge44" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n23b" target="p1-n26">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1580" y="686" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge45" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n26" target="p1-n29">
+          <mxGeometry x="-0.5733" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge46" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n26b" target="p1-n29">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1580" y="871" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge47" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n29" target="p1-E12">
+          <mxGeometry x="-0.6190" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge48" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n29" target="p1-n30">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge49" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n30" target="p1-n31">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge50" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n31" target="p1-E13">
+          <mxGeometry x="-0.5000" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge51" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n31" target="p1-n32">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge52" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n32" target="p1-n33">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge53" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n32" target="p1-n36">
+          <mxGeometry x="-0.9680" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2095" y="1305" />
+              <mxPoint x="2095" y="1901" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge54" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n33" target="p1-n34">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge55" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n34" target="p1-n32">
+          <mxGeometry x="-0.9290" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1355" y="1562" />
+              <mxPoint x="1355" y="1305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge56" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n34" target="p1-n35">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge57" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n35" target="p1-E14">
+          <mxGeometry x="-0.1111" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge58" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n35" target="p1-n32">
+          <mxGeometry x="-0.9306" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1355" y="1741" />
+              <mxPoint x="1355" y="1305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge59" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-n36" target="p1-end">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p2" name="2. Выполнение задачи">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2-title" value="Алгоритм 7. Ограничение работы до 21:00 — выполнение задачи" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=15;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-sub" value="Метод TaskExecutionSimulator.Execute(task, request, triggeredRisks), файл TaskExecutionSimulator.cs. Работа не продолжается после 21:00: сделанное засчитывается, остаток возвращается в цель. Схема построена строго по коду." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="54" width="1300" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-params" value="&lt;b&gt;Обозначения&lt;/b&gt;&lt;br&gt;task — задача из расписания (ScheduledTask); request — её параметры (работник, операция, инструмент, условия)&lt;br&gt;triggeredRisks — риски, которые сработали в этот день (бросок кубика), с окнами R1–R2&lt;br&gt;res — результат (ExecutionResult); limit — до какого часа можно работать&lt;br&gt;ε = 10⁻⁹;  DayEndHour = 21 (21:00);  FloorSafe(x) = Floor(x + 10⁻⁶), при x ≤ 0 — 0" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;fillColor=#ffffff;strokeColor=#b3b3b3;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="640" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg_title" value="&lt;b&gt;Условные обозначения&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="760" y="96" width="300" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg0" value="" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="124" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg0t" value="Начало" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="810" y="119" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg1" value="" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=3;spacingRight=3;" vertex="1" parent="1">
+          <mxGeometry x="763" y="154" width="34" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg1t" value="Условие (выходы «Да» / «Нет»)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="810" y="151" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg2" value="" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="760" y="188" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg2t" value="Действие" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="810" y="183" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg3" value="" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="760" y="220" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg3t" value="Ключевая формула" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="810" y="215" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg4" value="" style="shape=process;size=0.05;backgroundOutline=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="760" y="252" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg4t" value="Вызов подпрограммы (страница 3)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="810" y="247" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg5" value="" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="124" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg5t" value="Задача выполнена" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="119" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg6" value="" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="156" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg6t" value="Частичный результат: остаток возвращается в цель" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="151" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg7" value="" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="188" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg7t" value="Задача остановлена риском" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="183" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg8" value="" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="220" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lg8t" value="Конец (цвет — по итогу выполнения)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="215" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-start" value="&lt;b&gt;Начало&lt;/b&gt;&lt;br&gt;Execute(task, request, triggeredRisks)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="480" y="300" width="320" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m1" value="&lt;b&gt;1.&lt;/b&gt; task = null&lt;br&gt;или request = null ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="520" y="384" width="240" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-T0" value="&lt;b&gt;Конец: вернуть res&lt;/b&gt;&lt;br&gt;пустой ExecutionResult — все поля&lt;br&gt;по умолчанию (Outcome = Completed, числа = 0)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=36;spacingRight=36;" vertex="1" parent="1">
+          <mxGeometry x="890" y="389" width="340" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m2" value="&lt;b&gt;2.&lt;/b&gt; start = task.StartHour&lt;br&gt;dayEnd = DayEndHour" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="510" y="514" width="260" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m3" value="&lt;b&gt;3.&lt;/b&gt; task.Mode =&lt;br&gt;Hours ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=22;spacingRight=22;" vertex="1" parent="1">
+          <mxGeometry x="530" y="592" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m4" value="&lt;b&gt;4.&lt;/b&gt; limit = min(start +&lt;br&gt;task.AllocatedHours, dayEnd)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="130" y="615" width="260" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m5" value="&lt;b&gt;5.&lt;/b&gt; limit = dayEnd" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="875" y="617" width="190" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m6" value='&lt;b&gt;6.&lt;/b&gt; triggeredRisks ≠ null&lt;br&gt;и в нём есть риск r: r ≠ null,&lt;br&gt;Kind = Stopping,&lt;br&gt;IsNeutralized = false ?&lt;br&gt;&lt;font color="#666666"&gt;берётся первый такой r&lt;/font&gt;' style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=36;spacingRight=36;" vertex="1" parent="1">
+          <mxGeometry x="460" y="726" width="360" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m7" value="&lt;b&gt;7.&lt;/b&gt; slotEnd = (Mode = Hours) ? limit&lt;br&gt;: min(task.EndHour, dayEnd)&lt;br&gt;res.Outcome = StoppedByRisk&lt;br&gt;res.CompletedQuantity = 0&lt;br&gt;res.ReturnedToGoal = task.Quantity&lt;br&gt;res.ActualEndHour = slotEnd&lt;br&gt;res.ActualHours = slotEnd − start&lt;br&gt;res.Message = «Риск «{r.Name}» остановил задачу. Ничего не сделано, слот потрачен.»" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="880" y="736" width="360" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-T7" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть res" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=18;spacingRight=18;" vertex="1" parent="1">
+          <mxGeometry x="970" y="912" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m8" value="&lt;b&gt;8.&lt;/b&gt; permanentOnly = новый TaskRequest:&lt;br&gt;Worker, Operation, Tool, Conditions — из request;&lt;br&gt;Risks = пустой список&lt;br&gt;temporary = пустой список&lt;br&gt;для каждого r ≠ null из triggeredRisks:&lt;br&gt;Kind = Permanent → в permanentOnly.Risks&lt;br&gt;Kind = Temporary → в temporary" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="430" y="930" width="420" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m9" value='&lt;b&gt;9.&lt;/b&gt; baseSpeed = PlanSpeed(permanentOnly)&lt;br&gt;&lt;font color="#666666"&gt;подпрограмма, страница 3&lt;/font&gt;' style="shape=process;size=0.05;backgroundOutline=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="460" y="1084" width="360" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m10" value="&lt;b&gt;10.&lt;/b&gt; points = { start, limit }&lt;br&gt;добавить R1 и R2 каждого r из temporary,&lt;br&gt;если start &amp;lt; R &amp;lt; limit&lt;br&gt;points.Sort()" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="440" y="1166" width="400" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m11" value="&lt;b&gt;11.&lt;/b&gt; target = task.Quantity;  done = 0&lt;br&gt;finishedAt = −1;  i = 0" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1276" width="320" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m12" value="&lt;b&gt;12.&lt;/b&gt; i &amp;lt; points.Count − 1 ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=28;spacingRight=28;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1354" width="280" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m13" value="&lt;b&gt;13.&lt;/b&gt; a = points[i];  b = points[i + 1]" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="490" y="1484" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m14" value="&lt;b&gt;14.&lt;/b&gt; b − a ≤ ε ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="535" y="1558" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m15" value="&lt;b&gt;15.&lt;/b&gt; mid = (a + b) / 2&lt;br&gt;speed = baseSpeed × r.Multiplier каждого r из temporary,&lt;br&gt;активного в mid (R1 ≤ mid &amp;lt; R2)&lt;br&gt;canDo = speed × (b − a)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="430" y="1672" width="420" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m16" value="&lt;b&gt;16.&lt;/b&gt; done + canDo ≥&lt;br&gt;target − 10⁻⁶ ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=28;spacingRight=28;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1782" width="280" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m17" value="&lt;b&gt;17.&lt;/b&gt; finishedAt = speed &amp;gt; 0&lt;br&gt;? a + (target − done) / speed : b&lt;br&gt;done = target&lt;br&gt;выход из цикла (break)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="910" y="1794" width="300" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m18" value="&lt;b&gt;18.&lt;/b&gt; done = done + canDo" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="520" y="1916" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m19" value="&lt;b&gt;19.&lt;/b&gt; i = i + 1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="550" y="1990" width="180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m20" value="&lt;b&gt;20.&lt;/b&gt; finishedAt ≥ 0 ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="520" y="2104" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m21" value="&lt;b&gt;21.&lt;/b&gt; res.Outcome = Completed&lt;br&gt;res.CompletedQuantity = task.Quantity&lt;br&gt;res.ReturnedToGoal = 0&lt;br&gt;res.ActualEndHour = finishedAt&lt;br&gt;res.ActualHours = finishedAt − start&lt;br&gt;res.SpareHours = (Mode = Hours)&lt;br&gt;? max(0, AllocatedHours − ActualHours) : 0&lt;br&gt;res.Message = «Задача выполнена в {finishedAt}.»" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="870" y="2074" width="380" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-T21" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть res" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=18;spacingRight=18;" vertex="1" parent="1">
+          <mxGeometry x="970" y="2250" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m22" value="&lt;b&gt;22.&lt;/b&gt; res.CompletedQuantity =&lt;br&gt;min(task.Quantity, FloorSafe(done))&lt;br&gt;res.ReturnedToGoal = task.Quantity − CompletedQuantity&lt;br&gt;res.ActualEndHour = limit&lt;br&gt;res.ActualHours = limit − start" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="450" y="2228" width="380" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m23" value="&lt;b&gt;23.&lt;/b&gt; limit ≥&lt;br&gt;dayEnd − ε ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=22;spacingRight=22;" vertex="1" parent="1">
+          <mxGeometry x="530" y="2354" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m24" value="&lt;b&gt;24.&lt;/b&gt; res.Outcome = StoppedAtDayEnd&lt;br&gt;res.Message = «Рабочий день закончился в 21:00: сделано {CompletedQuantity} из {task.Quantity} шт., {ReturnedToGoal} шт. возвращено в цель.»" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="870" y="2356" width="380" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-T24" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть res" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=18;spacingRight=18;" vertex="1" parent="1">
+          <mxGeometry x="970" y="2468" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-m25" value="&lt;b&gt;25.&lt;/b&gt; res.Outcome = OutOfAllocatedTime&lt;br&gt;res.Message = «Не хватило выделенного времени: сделано {CompletedQuantity} из {task.Quantity} шт., {ReturnedToGoal} шт. возвращено в цель.»" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="450" y="2478" width="380" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-T25" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть res" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=18;spacingRight=18;" vertex="1" parent="1">
+          <mxGeometry x="550" y="2590" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-edge1" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-start" target="p2-m1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge2" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m1" target="p2-T0">
+          <mxGeometry x="-0.6923" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge3" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m1" target="p2-m2">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge4" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m2" target="p2-m3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge5" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m3" target="p2-m4">
+          <mxGeometry x="-0.7143" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge6" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m3" target="p2-m5">
+          <mxGeometry x="-0.6800" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge7" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m4" target="p2-m6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="704" />
+              <mxPoint x="640" y="704" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge8" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m5" target="p2-m6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="970" y="704" />
+              <mxPoint x="640" y="704" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge9" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m6" target="p2-m7">
+          <mxGeometry x="-0.3333" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge10" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m6" target="p2-m8">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge11" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m7" target="p2-T7">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge12" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m8" target="p2-m9">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge13" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m9" target="p2-m10">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge14" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m10" target="p2-m11">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge15" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m11" target="p2-m12">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge16" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m12" target="p2-m13">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge17" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m12" target="p2-m20">
+          <mxGeometry x="-0.9789" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1305" y="1402" />
+              <mxPoint x="1305" y="2052" />
+              <mxPoint x="640" y="2052" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge18" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m13" target="p2-m14">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge19" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m14" target="p2-m19">
+          <mxGeometry x="-0.9539" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="350" y="1598" />
+              <mxPoint x="350" y="1973" />
+              <mxPoint x="640" y="1973" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge20" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m14" target="p2-m15">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge21" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m15" target="p2-m16">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge22" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m16" target="p2-m17">
+          <mxGeometry x="-0.6923" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge23" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m16" target="p2-m18">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge24" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m17" target="p2-m20">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="2052" />
+              <mxPoint x="640" y="2052" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge25" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m18" target="p2-m19">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge26" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m19" target="p2-m12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="310" y="2010" />
+              <mxPoint x="310" y="1402" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge27" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m20" target="p2-m21">
+          <mxGeometry x="-0.6364" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge28" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m20" target="p2-m22">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge29" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m21" target="p2-T21">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge30" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m22" target="p2-m23">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge31" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m23" target="p2-m24">
+          <mxGeometry x="-0.6667" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge32" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m23" target="p2-m25">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge33" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m24" target="p2-T24">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge34" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-m25" target="p2-T25">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p3" name="3. Подпрограммы">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3-title" value="Алгоритм 7 — подпрограммы" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=15;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sub" value="Методы, которые вызываются из блок-схем на страницах 1 и 2. Номера блоков — свои внутри каждой подпрограммы. Схемы построены строго по коду (TaskSpeedCalculator.cs, WorkDayLimiter.cs)." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="54" width="1500" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg_title" value="&lt;b&gt;Условные обозначения&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="20" width="300" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg0" value="" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="48" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg0t" value="Начало" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="43" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg1" value="" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=3;spacingRight=3;" vertex="1" parent="1">
+          <mxGeometry x="1263" y="78" width="34" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg1t" value="Условие" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="75" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg2" value="" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="112" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg2t" value="Действие" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="107" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg3" value="" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="144" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg3t" value="Ключевая формула" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="139" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg4" value="" style="shape=process;size=0.05;backgroundOutline=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="48" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg4t" value="Вызов подпрограммы" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="43" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg5" value="" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="80" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg5t" value="Корректировка" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="75" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg6" value="" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="112" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg6t" value="Конец (обычный)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="107" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg7" value="" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="144" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lg7t" value="Конец: пустой результат или отказ" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="139" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a_t" value="&lt;b&gt;А. Скорость работы&lt;/b&gt;&lt;br&gt;TaskSpeedCalculator.PlanSpeed(request, useTool = true)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="190" width="560" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a0" value="&lt;b&gt;Начало&lt;/b&gt;&lt;br&gt;PlanSpeed(request, useTool)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="160" y="246" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a1" value="&lt;b&gt;1.&lt;/b&gt; request = null,&lt;br&gt;Operation = null&lt;br&gt;или Worker = null ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=26;spacingRight=26;" vertex="1" parent="1">
+          <mxGeometry x="160" y="330" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a1e" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть 0" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="490" y="366" width="150" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a2" value='&lt;b&gt;2.&lt;/b&gt; productivity = Operation.Productivity&lt;br&gt;&lt;font color="#666666"&gt;Productivity = Qбаз / Tбаз; 0, если Tбаз ≤ 0&lt;/font&gt;' style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="120" y="484" width="340" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a3" value="&lt;b&gt;3.&lt;/b&gt; workerK = Worker.WorkerCoefficient" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="120" y="570" width="340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a4" value="&lt;b&gt;4.&lt;/b&gt; toolK = (useTool и Tool ≠ null)&lt;br&gt;? Tool.ToolCoefficient : 1.0" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="120" y="644" width="340" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a5" value='&lt;b&gt;5.&lt;/b&gt; workability = Conditions ≠ null&lt;br&gt;? Conditions.Workability : 1.0&lt;br&gt;&lt;font color="#666666"&gt;Workability = КоэфПогоды × КоэфСостояния&lt;/font&gt;&lt;br&gt;&lt;font color="#666666"&gt;× КоэфСобытияДня&lt;/font&gt;' style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="120" y="722" width="340" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a6" value='&lt;b&gt;6.&lt;/b&gt; riskK = PlanRiskCoefficient(request.Risks)&lt;br&gt;&lt;font color="#666666"&gt;схема Б&lt;/font&gt;' style="shape=process;size=0.05;backgroundOutline=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="830" width="340" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a7" value="&lt;b&gt;7.&lt;/b&gt; v = productivity × workerK × toolK&lt;br&gt;× workability × riskK" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="120" y="912" width="340" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a8" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть v" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="205" y="990" width="170" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-b_t" value="&lt;b&gt;Б. Коэффициент рисков для плана&lt;/b&gt;&lt;br&gt;TaskSpeedCalculator.PlanRiskCoefficient(risks)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="660" y="190" width="560" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-b0" value="&lt;b&gt;Начало&lt;/b&gt;&lt;br&gt;PlanRiskCoefficient(risks)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="780" y="246" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-b1" value="&lt;b&gt;1.&lt;/b&gt; k = 1.0" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="825" y="330" width="150" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-b2" value="&lt;b&gt;2.&lt;/b&gt; risks = null ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="795" y="400" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-b3" value="&lt;b&gt;3.&lt;/b&gt; есть ещё&lt;br&gt;риск r в risks ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=23;spacingRight=23;" vertex="1" parent="1">
+          <mxGeometry x="785" y="514" width="230" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-b4" value="&lt;b&gt;4.&lt;/b&gt; r ≠ null и&lt;br&gt;(Kind = Permanent&lt;br&gt;или Kind = Temporary&lt;br&gt;и PlanWithTemporaryRisks) ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=33;spacingRight=33;" vertex="1" parent="1">
+          <mxGeometry x="735" y="644" width="330" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-b5" value='&lt;b&gt;5.&lt;/b&gt; k = k × r.Multiplier&lt;br&gt;&lt;font color="#666666"&gt;Multiplier = IsNeutralized&lt;/font&gt;&lt;br&gt;&lt;font color="#666666"&gt;? MultiplierWith : MultiplierWithout&lt;/font&gt;' style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="750" y="838" width="300" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-b6" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть k" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="815" y="940" width="170" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-c_t" value="&lt;b&gt;В. Подсказка объёма (формула 11)&lt;/b&gt;&lt;br&gt;WorkDayLimiter.SuggestVolume(request)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="190" width="560" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-c0" value="&lt;b&gt;Начало&lt;/b&gt;&lt;br&gt;SuggestVolume(request)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="246" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-c1" value="&lt;b&gt;1.&lt;/b&gt; request = null ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=22;spacingRight=22;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="330" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-c1e" value="&lt;b&gt;Конец: пустая подсказка&lt;/b&gt;&lt;br&gt;Quantity = 0, CanFit = false" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="1695" y="341" width="250" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-c2" value='&lt;b&gt;2.&lt;/b&gt; start = Floor(StartHour + ε)&lt;br&gt;&lt;font color="#666666"&gt;при RoundStartDownToHour = false:&lt;/font&gt;&lt;br&gt;&lt;font color="#666666"&gt;start = StartHour&lt;/font&gt;' style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1335" y="444" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-c3" value="&lt;b&gt;3.&lt;/b&gt; remaining = max(0, DayEndHour −&lt;br&gt;max(start, DayStartHour))" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1335" y="538" width="330" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-c4" value='&lt;b&gt;4.&lt;/b&gt; fit = FloorSafe(remaining ×&lt;br&gt;PlanSpeed(request, useTool = false))&lt;br&gt;&lt;font color="#666666"&gt;инструмент не учитывается: КоэфИ = 1.0&lt;/font&gt;' style="shape=process;size=0.05;backgroundOutline=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="616" width="360" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-c5" value="&lt;b&gt;5.&lt;/b&gt; q = fit&lt;br&gt;если GoalRemaining задан:&lt;br&gt;q = min(q, GoalRemaining)&lt;br&gt;если AvailableFromPreviousOperation задан:&lt;br&gt;q = min(q, AvailableFromPreviousOperation)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="714" width="360" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-c6" value="&lt;b&gt;6.&lt;/b&gt; Quantity = max(0, q)&lt;br&gt;CanFit = Quantity &amp;gt; 0" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="836" width="240" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-c7" value="&lt;b&gt;7.&lt;/b&gt; CanFit ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=19;spacingRight=19;" vertex="1" parent="1">
+          <mxGeometry x="1405" y="914" width="190" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-c8" value="&lt;b&gt;8.&lt;/b&gt; Warning =&lt;br&gt;«До 21:00 не успеть.»" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1680" y="930" width="220" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-c9" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть подсказку" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="1405" y="1038" width="190" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-d_t" value="&lt;b&gt;Г. Округление вниз с защитой от погрешности&lt;/b&gt;&lt;br&gt;WorkDayLimiter.FloorSafe(value)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1176" width="560" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-d0" value="&lt;b&gt;Начало&lt;/b&gt;&lt;br&gt;FloorSafe(value)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="190" y="1232" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-d1" value="&lt;b&gt;1.&lt;/b&gt; value ≤ 0 ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="190" y="1316" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-d1e" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть 0" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="445" y="1332" width="150" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-d2" value='&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть Floor(value + 10⁻⁶)&lt;br&gt;&lt;font color="#666666"&gt;например, 69.9999999 → 70&lt;/font&gt;' style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=28;spacingRight=28;" vertex="1" parent="1">
+          <mxGeometry x="145" y="1430" width="290" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-g_t" value="&lt;b&gt;Ж. Отказ&lt;/b&gt;&lt;br&gt;WorkDayLimiter.Fail(r, status, message)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1556" width="560" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-g0" value="&lt;b&gt;Начало&lt;/b&gt;&lt;br&gt;Fail(r, status, message)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="175" y="1612" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-g1" value="&lt;b&gt;1.&lt;/b&gt; r.IsAllowed = false&lt;br&gt;r.Status = status&lt;br&gt;r.Message = message" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="175" y="1696" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-g2" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть r" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="210" y="1790" width="160" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e_t" value="&lt;b&gt;Д. Строка расписания из проверки&lt;/b&gt;&lt;br&gt;WorkDayLimiter.ToScheduledTask(request, result, newId)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="660" y="1176" width="560" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e0" value="&lt;b&gt;Начало&lt;/b&gt;&lt;br&gt;ToScheduledTask(request, result, newId)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="750" y="1232" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e1" value="&lt;b&gt;1.&lt;/b&gt; request = null,&lt;br&gt;result = null&lt;br&gt;или result.IsAllowed = false ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=30;spacingRight=30;" vertex="1" parent="1">
+          <mxGeometry x="750" y="1316" width="300" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e1e" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть null" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="1355" width="150" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e2" value="&lt;b&gt;2.&lt;/b&gt; новая ScheduledTask:&lt;br&gt;Id = newId ?? request.EditingTaskId ?? новый Guid&lt;br&gt;WorkerId, OperationId, GoalId, Day, Mode — из request&lt;br&gt;StartHour, EndHour, Quantity, AllocatedHours — из result" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="700" y="1476" width="400" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e3" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть ScheduledTask" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="795" y="1590" width="210" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-f_t" value="&lt;b&gt;Е. Урезание объёма&lt;/b&gt;&lt;br&gt;WorkDayLimiter.TryClamp(ref q, max, r)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="1176" width="560" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-f0" value="&lt;b&gt;Начало&lt;/b&gt;&lt;br&gt;TryClamp(ref q, max, r)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;spacingLeft=21;spacingRight=21;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="1232" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-f1" value="&lt;b&gt;1.&lt;/b&gt; Overflow =&lt;br&gt;ClampToMax ?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;spacingLeft=23;spacingRight=23;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="1316" width="230" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-f1e" value='&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть false&lt;br&gt;&lt;font color="#666666"&gt;q не меняется&lt;/font&gt;' style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;spacingLeft=27;spacingRight=27;" vertex="1" parent="1">
+          <mxGeometry x="1685" y="1332" width="170" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-f2" value="&lt;b&gt;2.&lt;/b&gt; q = max(0, max)&lt;br&gt;r.WasClamped = true" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="1446" width="230" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-f3" value="&lt;b&gt;Конец&lt;/b&gt;&lt;br&gt;вернуть true" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="1415" y="1524" width="170" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-edge1" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-a0" target="p3-a1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge2" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-a1" target="p3-a1e">
+          <mxGeometry x="-0.4286" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge3" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-a1" target="p3-a2">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge4" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-a2" target="p3-a3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge5" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-a3" target="p3-a4">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge6" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-a4" target="p3-a5">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge7" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-a5" target="p3-a6">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge8" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-a6" target="p3-a7">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge9" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-a7" target="p3-a8">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge10" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-b0" target="p3-b1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge11" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-b1" target="p3-b2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge12" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-b2" target="p3-b6">
+          <mxGeometry x="-0.9462" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1105" y="440" />
+              <mxPoint x="1105" y="964" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge13" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-b2" target="p3-b3">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge14" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-b3" target="p3-b6">
+          <mxGeometry x="-0.9346" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1105" y="562" />
+              <mxPoint x="1105" y="964" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge15" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-b3" target="p3-b4">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge16" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-b4" target="p3-b5">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge17" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-b4" target="p3-b3">
+          <mxGeometry x="-0.8630" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="695" y="724" />
+              <mxPoint x="695" y="562" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge18" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-b5" target="p3-b3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="695" y="869" />
+              <mxPoint x="695" y="562" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge19" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-c0" target="p3-c1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge20" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-c1" target="p3-c1e">
+          <mxGeometry x="-0.5294" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge21" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-c1" target="p3-c2">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge22" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-c2" target="p3-c3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge23" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-c3" target="p3-c4">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge24" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-c4" target="p3-c5">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge25" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-c5" target="p3-c6">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge26" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-c6" target="p3-c7">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge27" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-c7" target="p3-c8">
+          <mxGeometry x="-0.5294" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge28" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-c7" target="p3-c9">
+          <mxGeometry x="-0.3333" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge29" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-c8" target="p3-c9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1790" y="1020" />
+              <mxPoint x="1500" y="1020" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge30" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-d0" target="p3-d1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge31" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-d1" target="p3-d1e">
+          <mxGeometry x="-0.2727" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge32" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-d1" target="p3-d2">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge33" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-g0" target="p3-g1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge34" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-g1" target="p3-g2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge35" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-e0" target="p3-e1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge36" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-e1" target="p3-e1e">
+          <mxGeometry x="0.0000" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge37" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-e1" target="p3-e2">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge38" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-e2" target="p3-e3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge39" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-f0" target="p3-f1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge40" value="Нет" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-f1" target="p3-f1e">
+          <mxGeometry x="-0.4286" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge41" value="Да" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-f1" target="p3-f2">
+          <mxGeometry x="-0.0588" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge42" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-f2" target="p3-f3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p4" name="4. Пояснительная записка">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p4-s0" value='&lt;div style="font-size:18px;font-weight:bold"&gt;Пояснительная записка к алгоритму 7 «Ограничение работы до 21:00»&lt;/div&gt;&lt;div style="margin-top:4px"&gt;Этап 3 «Планировщик». Код: C# для Unity, пространство имён Planner, файлы WorkDaySettings.cs, PlannerData.cs, TaskSpeedCalculator.cs, WorkDayLimiter.cs, TaskExecutionSimulator.cs, WorkDayLimitDemo.cs. Блок-схемы — на страницах 1–3 этого файла; номера блоков в записке совпадают с номерами на схемах.&lt;/div&gt;' style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;overflow=visible;" vertex="1" parent="1">
+          <mxGeometry x="40" y="50" width="747" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-s1" value='&lt;div style="font-size:14px;font-weight:bold;margin-bottom:4px"&gt;1. Назначение&lt;/div&gt;&lt;div style="margin-top:4px"&gt;Алгоритм не даёт поставить в планировщик задачу, которая не помещается в рабочий день с 08:00 до 21:00, и не даёт работе продолжаться после 21:00 во время выполнения.&lt;/div&gt;&lt;div style="margin-top:4px"&gt;При постановке задачи он вычисляет скорость работы v, максимальный объём, который работник успеет сделать до конца дня (MaxQuantity), длительность и время окончания задачи и проверяет, не занят ли работник в это время. Если задача не помещается, она не создаётся (настройка Overflow = Reject) или объём урезается до допустимого (Overflow = ClampToMax).&lt;/div&gt;&lt;div style="margin-top:4px"&gt;При выполнении алгоритм учитывает риски, которые сработали в этот день. Временный риск (например, дождь в окне R1–R2) замедляет работу только внутри своего окна. Работа никогда не идёт дольше 21:00: в 21:00 она останавливается, сделанное засчитывается, остаток возвращается в цель.&lt;/div&gt;' style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;overflow=visible;" vertex="1" parent="1">
+          <mxGeometry x="40" y="144" width="747" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-s2" value='&lt;div style="font-size:14px;font-weight:bold;margin-bottom:4px"&gt;2. Состав и место вызова&lt;/div&gt;&lt;table style="border-collapse:collapse;width:100%;font-size:11px;margin-top:6px"&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:34%"&gt;Метод&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:14%"&gt;Схема&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:52%"&gt;Когда вызывается&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;WorkDayLimiter.Validate&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;стр. 1&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;При создании задачи, перетаскивании на график, изменении объёма или часов, смене работника или инструмента и при редактировании поставленной задачи.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;TaskExecutionSimulator.Execute&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;стр. 2&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Когда задача выполняется. На вход передаются риски, которые сработали в этот день (результат броска кубика), с уже выбранными окнами R1–R2.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;TaskSpeedCalculator.PlanSpeed, PlanRiskCoefficient&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;стр. 3, А и Б&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Из Validate, Execute и SuggestVolume — расчёт скорости.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;WorkDayLimiter.SuggestVolume&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;стр. 3, В&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;При перетаскивании цели на график — подсказка объёма (формула 11).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;WorkDayLimiter.ToScheduledTask&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;стр. 3, Д&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;После успешной проверки — превращает её в строку расписания.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;WorkDayLimiter.FloorSafe, TryClamp, Fail&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;стр. 3, Г, Е, Ж&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Вспомогательные методы проверки.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;' style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;overflow=visible;" vertex="1" parent="1">
+          <mxGeometry x="40" y="318" width="747" height="252" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-s3" value='&lt;div style="font-size:14px;font-weight:bold;margin-bottom:4px"&gt;3. Входные данные&lt;/div&gt;&lt;table style="border-collapse:collapse;width:100%;font-size:11px;margin-top:6px"&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:34%"&gt;Данные&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:66%"&gt;Что означает&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;request.Worker&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Работник: Id, Name и WorkerCoefficient (КоэфР).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;request.Operation&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Операция культуры: BaseQuantity (Qбаз) и BaseHours (Tбаз).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;request.Tool&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Инструмент с ToolCoefficient (КоэфИ); null — работа руками.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;request.Day, request.StartHour&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;День квеста и выбранное время начала в часах (19.5 = 19:30).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;request.Mode&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Volume — игрок задаёт объём Quantity (шт.); Hours — выделенные часы Hours.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;request.Conditions&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Коэффициенты погоды, состояния работника и события дня.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;request.Risks&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Риски задачи: постоянные (Permanent), временные (Temporary, с окном R1–R2) и останавливающие (Stopping). У каждого риска множитель без нейтрализатора (MultiplierWithout) и с ним (MultiplierWith).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;request.GoalRemaining&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Остаток цели; может быть не задан.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;request.AvailableFromPreviousOperation&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Сколько штук подготовила предыдущая операция; может быть не задан.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;request.EditingTaskId&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Id редактируемой задачи, чтобы она не пересекалась сама с собой.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;existingTasks&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Задачи, которые уже стоят в расписании.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;task, triggeredRisks&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Для Execute: задача из расписания и риски, которые сработали, с окнами R1–R2.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;WorkDaySettings&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;DayStartHour = 8; DayEndHour = 21; RoundStartDownToHour = true; Overflow = Reject; PlanWithTemporaryRisks = false; DurationDecimals = 2; Epsilon (ε) = 10⁻⁹.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;' style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;overflow=visible;" vertex="1" parent="1">
+          <mxGeometry x="40" y="584" width="747" height="374" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-s4" value='&lt;div style="font-size:14px;font-weight:bold;margin-bottom:4px"&gt;4. Выходные данные&lt;/div&gt;&lt;ul style="margin:4px 0 0 0;padding-left:20px"&gt;&lt;li style="margin-top:2px"&gt;&lt;b&gt;TaskValidationResult&lt;/b&gt; (результат Validate): IsAllowed — можно ли ставить задачу; Status — код итога (раздел 9); Message — сообщение игроку; StartHour — начало после округления; Speed — скорость v, шт/ч; RemainingHours — часов до 21:00; MaxQuantity — сколько максимум успеть до 21:00; AllowedQuantity — MaxQuantity с учётом остатка цели и предыдущей операции (подсказка игроку); Quantity, DurationHours, EndHour, AllocatedHours — параметры разрешённой задачи; WasClamped — объём или часы были урезаны; ConflictTask — задача, с которой найдено пересечение.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;&lt;b&gt;ExecutionResult&lt;/b&gt; (результат Execute): Outcome — итог (раздел 9); CompletedQuantity — сколько сделано; ReturnedToGoal — сколько вернуть в остаток цели; ActualEndHour и ActualHours — фактическое окончание и длительность; SpareHours — запас выделенного времени; Message — сообщение.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;&lt;b&gt;VolumeSuggestion&lt;/b&gt; (результат SuggestVolume): Quantity — предлагаемый объём; CanFit — успевает ли хоть одна штука; Warning — предупреждение.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;&lt;b&gt;ScheduledTask&lt;/b&gt; (результат ToScheduledTask): строка расписания для разрешённой задачи.&lt;/li&gt;&lt;/ul&gt;' style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;overflow=visible;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1219" width="747" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-s5" value='&lt;div style="font-size:14px;font-weight:bold;margin-bottom:4px"&gt;5. Формулы (как в коде)&lt;/div&gt;&lt;ol style="margin:4px 0 0 0;padding-left:22px"&gt;&lt;li style="margin-top:2px"&gt;Производительность: Произв = Qбаз / Tбаз (0, если Tбаз ≤ 0).&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Работоспособность = КоэфПогоды × КоэфСостояния × КоэфСобытияДня.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Множитель риска: К = MultiplierWith, если есть нейтрализатор, иначе MultiplierWithout.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;КоэфРиска для плана = произведение К всех постоянных рисков (и временных, если PlanWithTemporaryRisks = true). Останавливающие риски в скорость не входят.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Скорость: v = Произв × КоэфР × КоэфИ × Работоспособность × КоэфРиска; без инструмента КоэфИ = 1.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Начало: start = Floor(StartHour + ε).&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Оставшиеся часы: remaining = DayEndHour − start.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Максимальный объём: MaxQuantity = FloorSafe(remaining × v), где FloorSafe(x) = Floor(x + 10⁻⁶), а при x ≤ 0 — 0.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Подсказка игроку: AllowedQuantity = max(0, min(MaxQuantity, GoalRemaining, AvailableFromPreviousOperation)); незаданные величины не учитываются.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Режим «часы»: q = FloorSafe(hours × v).&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Длительность: duration = q / v в режиме «объём» и duration = hours в режиме «часы»; окончание end = start + duration.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Пересечение с задачей t того же работника в тот же день: start &amp;lt; t.EndHour − ε и end &amp;gt; t.StartHour + ε.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Выполнение по участкам [a; b]: speed = baseSpeed × множители временных рисков, активных в середине участка; canDo = speed × (b − a); если объём набирается на участке, finishedAt = a + (target − done) / speed.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Подсказка при перетаскивании (формула 11): Quantity = max(0, min(FloorSafe(remaining × v без инструмента), GoalRemaining, AvailableFromPreviousOperation)).&lt;/li&gt;&lt;/ol&gt;' style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;overflow=visible;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1437" width="747" height="332" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-s6" value='&lt;div style="font-size:14px;font-weight:bold;margin-bottom:4px"&gt;6. Схема на странице 1 — проверка задачи (Validate)&lt;/div&gt;&lt;table style="border-collapse:collapse;width:100%;font-size:11px;margin-top:6px"&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:13%"&gt;Блоки&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:87%"&gt;Что происходит&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;1&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Если не передан запрос, работник или операция — конец с отказом InvalidInput.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;2&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Время начала округляется вниз до целого часа (если RoundStartDownToHour = true). Добавка ε защищает от значений вида 8.9999999.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;3&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Начало должно быть не раньше 08:00 и раньше 21:00, иначе — StartOutsideWorkDay.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;4–5&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Подпрограмма PlanSpeed считает скорость v. Если v ≤ ε (например, один из коэффициентов равен нулю), задачу поставить нельзя — ZeroSpeed.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;6&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Считаются часы до конца дня remaining и максимальный объём MaxQuantity.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;7&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Считается подсказка AllowedQuantity: MaxQuantity, ограниченный остатком цели и предыдущей операцией.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;8&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Если MaxQuantity = 0, до 21:00 не будет сделано ни одной штуки — NoTimeLeft.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;9&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Ветвление по режиму ввода: «часы» (блоки 10–16) или «объём» (блоки 17–19).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;10–11&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Режим «часы»: выделенные часы должны быть больше нуля, иначе InvalidInput.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;12–14&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Если выделено больше часов, чем осталось до 21:00: при Overflow = Reject — ExceedsWorkDay; при ClampToMax часы урезаются до оставшихся и ставится признак WasClamped.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;15–16&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Объём q = FloorSafe(hours × v). Если за выделенное время не будет сделано ни одной штуки — TooShort.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;17–19&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Режим «объём»: q = Quantity, он должен быть больше нуля (иначе InvalidInput); allocated = 0 и пересчитывается в блоке 30.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;А&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Соединитель: обе ветки продолжаются в правой колонке.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;20–22&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Если q больше остатка цели: при ClampToMax q урезается до остатка, иначе ExceedsGoalRemaining.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;23–25&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;То же для объёма, подготовленного предыдущей операцией (ExceedsPreviousOperation).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;26–28&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Главная проверка режима «объём»: q не больше MaxQuantity, то есть задача заканчивается не позже 21:00. При ClampToMax q урезается до MaxQuantity, иначе ExceedsWorkDay с подсказкой, сколько можно сделать.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;29&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Если после урезаний q = 0 — NoTimeLeft.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;30&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Длительность и окончание. В режиме «объём» duration = q / v, это же значение записывается в allocated; в режиме «часы» duration = выделенные часы.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;31&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Страховочная проверка: окончание не позже 21:00 (на случай ошибок округления), иначе ExceedsWorkDay.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;32–35&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Перебираются задачи из existingTasks. Задачи другого работника, другого дня и сама редактируемая задача пропускаются (блок 34). Если интервалы пересекаются (блок 35) — Overlap, найденная задача записывается в ConflictTask.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;36&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Задача разрешена: заполняются Quantity, AllocatedHours, DurationHours (округление до 2 знаков) и EndHour, статус Clamped (если что-то урезалось) или Ok, сообщение для игрока.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;' style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;overflow=visible;" vertex="1" parent="1">
+          <mxGeometry x="40" y="2388" width="747" height="601" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-s7" value='&lt;div style="font-size:14px;font-weight:bold;margin-bottom:4px"&gt;7. Схема на странице 2 — выполнение задачи (Execute)&lt;/div&gt;&lt;table style="border-collapse:collapse;width:100%;font-size:11px;margin-top:6px"&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:13%"&gt;Блоки&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:87%"&gt;Что происходит&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;1&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Если не передана задача или запрос, сразу возвращается пустой ExecutionResult: все поля по умолчанию (Outcome = Completed, числа = 0).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;2–5&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Определяется предел работы limit: в режиме «часы» — конец выделенного времени, но не позже 21:00; в режиме «объём» — 21:00.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;6–7&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Если среди сработавших рисков есть останавливающий без нейтрализатора, задача не выполняется: сделано 0, весь объём возвращается в цель, время слота считается потраченным (до limit в режиме «часы», до планового окончания, но не позже 21:00, в режиме «объём»).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;8&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Риски делятся: постоянные попадают в копию запроса permanentOnly, временные — в список temporary.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;9&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Подпрограмма PlanSpeed считает базовую скорость baseSpeed только с постоянными рисками.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;10&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Отрезок от start до limit делится на участки точками начала и конца окон временных рисков.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;11–19&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Цикл по участкам. Пустые участки пропускаются (блок 14). На участке считается скорость с множителями активных временных рисков и сколько можно сделать (блок 15). Если на участке объём набирается полностью, вычисляется точное время окончания finishedAt и цикл прерывается (блок 17); иначе сделанное накапливается (блок 18).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;20–21&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Если задача выполнена — итог Completed: засчитан весь объём, запас времени SpareHours считается только в режиме «часы».&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;22&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Иначе засчитывается сделанное (с округлением вниз), остаток возвращается в цель, работа заканчивается в limit.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;23–25&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Если limit — это 21:00, итог StoppedAtDayEnd; если работа упёрлась в конец выделенных часов раньше 21:00 — OutOfAllocatedTime.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;' style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;overflow=visible;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3003" width="747" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-s8" value='&lt;div style="font-size:14px;font-weight:bold;margin-bottom:4px"&gt;8. Подпрограммы (страница 3)&lt;/div&gt;&lt;ul style="margin:4px 0 0 0;padding-left:20px"&gt;&lt;li style="margin-top:2px"&gt;&lt;b&gt;А. PlanSpeed&lt;/b&gt; — если нет запроса, операции или работника, возвращает 0 (тогда Validate выдаёт ZeroSpeed). Иначе перемножает производительность, коэффициенты работника и инструмента (инструмент учитывается, только если useTool = true и он выбран), работоспособность и коэффициент рисков.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;&lt;b&gt;Б. PlanRiskCoefficient&lt;/b&gt; — начинает с k = 1 и умножает на множитель каждого постоянного риска; временные риски учитываются только при PlanWithTemporaryRisks = true.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;&lt;b&gt;В. SuggestVolume&lt;/b&gt; — считает, сколько штук успеть до 21:00 без учёта инструмента (КоэфИ = 1), и ограничивает это остатком цели и предыдущей операцией. Начало раньше 08:00 считается как 08:00. Если не успеть ни одной штуки — предупреждение «До 21:00 не успеть.».&lt;/li&gt;&lt;li style="margin-top:2px"&gt;&lt;b&gt;Г. FloorSafe&lt;/b&gt; — округление вниз с добавкой 10⁻⁶, чтобы 69.9999999 давало 70; неположительные значения дают 0.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;&lt;b&gt;Д. ToScheduledTask&lt;/b&gt; — для разрешённой задачи создаёт строку расписания; Id берётся из newId, затем из EditingTaskId, иначе создаётся новый Guid.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;&lt;b&gt;Е. TryClamp&lt;/b&gt; — при Overflow = ClampToMax урезает q до max(0, max) и ставит WasClamped; при Reject ничего не меняет, и проверка заканчивается отказом.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;&lt;b&gt;Ж. Fail&lt;/b&gt; — записывает IsAllowed = false, статус и сообщение и возвращает результат.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;&lt;b&gt;FormatHour&lt;/b&gt; (на схемах не показан) — переводит часы дня в строку «ЧЧ:ММ» для сообщений.&lt;/li&gt;&lt;/ul&gt;' style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;overflow=visible;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3557" width="747" height="273" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-s9" value='&lt;div style="font-size:14px;font-weight:bold;margin-bottom:4px"&gt;9. Итоги проверки и выполнения&lt;/div&gt;&lt;table style="border-collapse:collapse;width:100%;font-size:11px;margin-top:6px"&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:30%"&gt;Статус проверки (Status)&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:56%"&gt;Когда&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:14%"&gt;Блок, стр. 1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Ok&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Задача помещается, ничего не урезано.&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;36&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Clamped&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Задача разрешена, но объём или часы урезаны (ClampToMax).&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;36&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;InvalidInput&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Нет запроса, работника или операции; часы ≤ 0; объём ≤ 0.&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;1, 11, 18&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;StartOutsideWorkDay&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Начало раньше 08:00 или не раньше 21:00.&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;ZeroSpeed&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Скорость v ≤ ε.&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;NoTimeLeft&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;До 21:00 не успеть ни одной штуки; объём после урезаний равен нулю.&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;8, 29&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;ExceedsWorkDay&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Часов больше, чем осталось; объём больше MaxQuantity; окончание позже 21:00.&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;13, 27, 31&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;TooShort&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;За выделенные часы не будет сделано ни одной штуки.&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;16&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;ExceedsGoalRemaining&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Объём больше остатка цели (Reject).&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;21&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;ExceedsPreviousOperation&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Объём больше подготовленного предыдущей операцией (Reject).&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;24&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Overlap&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;У работника уже есть задача в это время.&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;35&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;table style="border-collapse:collapse;width:100%;font-size:11px;margin-top:6px"&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:30%"&gt;Итог выполнения (Outcome)&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:56%"&gt;Когда&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;background:#f2f2f2;font-weight:bold;width:14%"&gt;Блок, стр. 2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Completed&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Весь объём сделан до предела работы (это же значение стоит по умолчанию при пустом вводе).&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;21 (1)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;StoppedAtDayEnd&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Работа остановлена в 21:00, сделана часть, остаток вернулся в цель.&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;24&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;OutOfAllocatedTime&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;В режиме «часы» не хватило выделенного времени, сделана часть.&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;25&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;StoppedByRisk&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;Сработал останавливающий риск без нейтрализатора, сделано 0.&lt;/td&gt;&lt;td style="border:1px solid #b3b3b3;padding:3px 6px;vertical-align:top;"&gt;7&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;' style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;overflow=visible;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3844" width="747" height="432" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-s10" value='&lt;div style="font-size:14px;font-weight:bold;margin-bottom:4px"&gt;10. Пример расчёта&lt;/div&gt;&lt;div style="margin-top:4px"&gt;&lt;b&gt;Постановка.&lt;/b&gt; «Срезать пшеницу» (Qбаз = 50 шт., Tбаз = 1 ч), без инструмента, остальные коэффициенты равны 1, начало 19:00, объём 150 шт., Overflow = Reject.&lt;/div&gt;&lt;div style="margin-top:4px"&gt;Блок 2: start = 19. Блок 4: v = 50 шт/ч. Блок 6: remaining = 2 ч, MaxQuantity = 100. Блоки 26–27: 150 &amp;gt; 100, политика Reject → ExceedsWorkDay «До 21:00 можно сделать не больше 100 шт. (нужно 3 ч, осталось 2 ч).». При Overflow = ClampToMax блок 28 урезает объём до 100, и задача 19:00–21:00 разрешается со статусом Clamped.&lt;/div&gt;&lt;div style="margin-top:4px"&gt;&lt;b&gt;Выполнение.&lt;/b&gt; Та же операция с серпом (КоэфИ = 1.5), начало 18:00, 225 шт. Проверка: v = 75, duration = 3 ч, end = 21:00 — задача разрешена. При выполнении сработал дождь без плаща (временный риск, множитель 0.70) с 19:00 до 20:00.&lt;/div&gt;&lt;div style="margin-top:4px"&gt;Блок 10: points = {18, 19, 20, 21}. Участки: 18–19 — 75 шт., 19–20 — 52.5 шт., 20–21 — 75 шт.; всего 202.5 &amp;lt; 225, задача на участках не завершилась. Блок 22: сделано FloorSafe(202.5) = 202 шт., в цель возвращается 23 шт. Блок 23: limit = 21:00 → итог StoppedAtDayEnd.&lt;/div&gt;' style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;overflow=visible;" vertex="1" parent="1">
+          <mxGeometry x="40" y="4290" width="747" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-s11" value='&lt;div style="font-size:14px;font-weight:bold;margin-bottom:4px"&gt;11. Особенности реализации&lt;/div&gt;&lt;ul style="margin:4px 0 0 0;padding-left:20px"&gt;&lt;li style="margin-top:2px"&gt;Временные риски (дождь) при постановке задачи не учитываются, пока PlanWithTemporaryRisks = false: они влияют только на выполнение.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Останавливающие риски не влияют на скорость и проверяются только при выполнении (страница 2, блок 6).&lt;/li&gt;&lt;li style="margin-top:2px"&gt;В режиме «объём» работа может идти дольше планового окончания, но не дольше 21:00; в режиме «часы» — не дольше выделенного времени.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;В режиме «часы», если объём урезан до остатка цели или до объёма предыдущей операции, выделенные часы не уменьшаются.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;При Overflow = Reject объём никогда не меняется автоматически: игрок видит сообщение и подсказку AllowedQuantity.&lt;/li&gt;&lt;li style="margin-top:2px"&gt;Если в Execute передать пустую задачу или пустой запрос, метод вернёт результат по умолчанию (Outcome = Completed и нули), поэтому вызывающий код должен проверять входные данные сам.&lt;/li&gt;&lt;/ul&gt;' style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;strokeColor=none;fillColor=none;spacing=0;overflow=visible;" vertex="1" parent="1">
+          <mxGeometry x="40" y="4726" width="747" height="193" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

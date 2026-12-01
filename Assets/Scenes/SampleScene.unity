@@ -759,6 +759,8 @@ GameObject:
   - component: {fileID: 570896680}
   - component: {fileID: 570896679}
   - component: {fileID: 570896678}
+  - component: {fileID: 570896684}
+  - component: {fileID: 570896685}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -808,6 +810,42 @@ MonoBehaviour:
   transportCoeff: 1
   stateCoeff: 1
   dayEventCoeff: 1
+--- !u!114 &570896684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570896677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ee07f49e902492498608e3f27faec5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timeCalculator: {fileID: 570896679}
+  settings:
+    DayStartHour: 8
+    DayEndHour: 21
+    RoundStartDownToHour: 1
+    Overflow: 0
+    PlanWithTemporaryRisks: 0
+    DurationDecimals: 2
+  currentDay: 1
+--- !u!114 &570896685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570896677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7869a1f9edf4384b7e2560792930f78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  planner: {fileID: 570896684}
+  toggleKey: 283
+  openOnStart: 0
 --- !u!114 &570896680
 MonoBehaviour:
   m_ObjectHideFlags: 0
