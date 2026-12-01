@@ -405,11 +405,11 @@ public static class SceneBuilder
         var timeCalculator = managers.AddComponent<TimeCalculator>();
         timeCalculator.cityGraph = cityGraph;
 
-        // Планировщик рабочего дня (алгоритм 7 «Ограничение работы до 21:00») и его окно (F2)
+        // Планировщик рабочего дня (алгоритм 7 «Ограничение работы до 21:00») и его отдельный экран (F2)
         var workDayPlanner = managers.AddComponent<WorkDayPlanner>();
         workDayPlanner.timeCalculator = timeCalculator;
-        var plannerWindow = managers.AddComponent<WorkDayPlannerWindow>();
-        plannerWindow.planner = workDayPlanner;
+        var plannerScreen = managers.AddComponent<PlannerScreen>();
+        plannerScreen.planner = workDayPlanner;
 
         // Линия пройденного пути (поле pathLineRenderer в DemoController)
         GameObject pathLine = new GameObject("PathLine");

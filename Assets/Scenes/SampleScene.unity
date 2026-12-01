@@ -831,6 +831,10 @@ MonoBehaviour:
     PlanWithTemporaryRisks: 0
     DurationDecimals: 2
   currentDay: 1
+  hasBoots: 0
+  hasCloak: 0
+  hasShelter: 0
+  fieldIsMuddy: 0
 --- !u!114 &570896685
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -840,12 +844,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 570896677}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7869a1f9edf4384b7e2560792930f78, type: 3}
+  m_Script: {fileID: 11500000, guid: a5e587749e434aeca5c87f9e4187cd9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   planner: {fileID: 570896684}
   toggleKey: 283
-  openOnStart: 0
 --- !u!114 &570896680
 MonoBehaviour:
   m_ObjectHideFlags: 0
