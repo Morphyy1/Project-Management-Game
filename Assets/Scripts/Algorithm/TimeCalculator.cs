@@ -29,6 +29,19 @@ public class TimeCalculator : MonoBehaviour
         return weatherCoeff * stateCoeff * dayEventCoeff;
     }
     
+    /// <summary>
+    /// Условия дня для планировщика (алгоритм 7): те же погода, состояние и событие дня, что и на карте.
+    /// </summary>
+    public Planner.DayConditions GetDayConditions()
+    {
+        return new Planner.DayConditions
+        {
+            WeatherCoefficient = weatherCoeff,
+            StateCoefficient = stateCoeff,
+            DayEventCoefficient = dayEventCoeff
+        };
+    }
+    
     public float CalculateTravelTime(GraphEdge edge)
     {
         float terrainMultiplier = cityGraph.GetTerrainMultiplier(edge.terrain);

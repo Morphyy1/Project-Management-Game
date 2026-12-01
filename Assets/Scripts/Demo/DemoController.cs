@@ -330,6 +330,9 @@ public class DemoController : MonoBehaviour
         // Обработка кликов по узлам
         if (Input.GetMouseButtonDown(0))
         {
+            // Клик по окну планировщика не должен выбирать узел карты под ним
+            if (WorkDayPlannerWindow.IsPointerOverWindow(Input.mousePosition)) return;
+            
             Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
             RaycastHit hit;
             
